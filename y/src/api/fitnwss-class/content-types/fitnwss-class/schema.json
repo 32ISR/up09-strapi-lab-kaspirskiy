@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "fitnwss_classes",
+  "info": {
+    "singularName": "fitnwss-class",
+    "pluralName": "fitnwss-classes",
+    "displayName": "FitnessClass"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "scheduledAt": {
+      "type": "datetime"
+    },
+    "duration": {
+      "type": "integer"
+    },
+    "maxCapacity": {
+      "type": "integer"
+    },
+    "difficulty": {
+      "type": "enumeration",
+      "enum": [
+        "Enumeration: ",
+        "easy ",
+        "moderate ",
+        "hard"
+      ]
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "Enumeration: ",
+        "yoga ",
+        "cardio ",
+        "strength ",
+        "pilates ",
+        "hiit"
+      ]
+    },
+    "room": {
+      "type": "string"
+    },
+    "bookings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::booking.booking",
+      "mappedBy": "fitness_class"
+    }
+  }
+}
